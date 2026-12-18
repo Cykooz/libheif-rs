@@ -17,7 +17,7 @@ cfg-if = "1.0"
 enumn = "0.1.14"
 four-cc = "0.4"
 libc = "0.2.189"
-libheif-sys = "5.3.1"
+libheif-sys = "5.4"
 # Optional dependencies
 image = { version = "0.25.10", optional = true, default-features = false }
 
@@ -57,7 +57,7 @@ codegen-units = 1
 
 [package.metadata.vcpkg]
 git = "https://github.com/microsoft/vcpkg"
-tag = "2026.07.29"
+tag = "2026.10.16"
 dependencies = ["libheif[hevc,aom,x264,h264-decoder,jpeg]"]
 
 

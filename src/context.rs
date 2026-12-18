@@ -444,8 +444,7 @@ impl<'a> HeifContext<'a> {
     #[cfg(feature = "v1_19")]
     pub fn security_limits(&self) -> SecurityLimits {
         let inner_ptr = unsafe { lh::heif_context_get_security_limits(self.inner) };
-        let inner = ptr::NonNull::new(inner_ptr).unwrap();
-        SecurityLimits::from_inner(inner)
+        SecurityLimits::from_inner(inner_ptr)
     }
 
     /// Overwrites the security limits of a context.

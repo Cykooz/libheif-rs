@@ -1,5 +1,3 @@
-use std::ptr::NonNull;
-
 use libheif_sys as lh;
 
 /// Security limits.
@@ -13,12 +11,7 @@ pub struct SecurityLimits {
 impl Default for SecurityLimits {
     fn default() -> Self {
         let inner_ptr = unsafe { lh::heif_get_global_security_limits() };
-        if inner_ptr.is_null() {
-            panic!("heif_get_global_security_limits returned the null pointer");
-        }
-        Self {
-            inner: unsafe { *inner_ptr },
-        }
+        Self::from_inner(inner_ptr)
     }
 }
 
@@ -28,10 +21,27 @@ impl SecurityLimits {
         Self::default()
     }
 
-    pub(crate) fn from_inner(inner_ptr: NonNull<lh::heif_security_limits>) -> Self {
-        Self {
-            inner: unsafe { *inner_ptr.as_ref() },
+    /// Returns a set of fully disabled security limits.
+    /// Use with care and only after user confirmation.
+    #[cfg(feature = "v1_20")]
+    pub fn new_disabled() -> Self {
+        let inner_ptr = unsafe { lh::heif_get_disabled_security_limits() };
+        Self::from_inner(inner_ptr)
+    }
+
+    pub(crate) fn from_inner(inner_ptr: *const lh::heif_security_limits) -> Self {
+        if inner_ptr.is_null() {
+            panic!("SecurityLimits::from_inner() was called with the null pointer");
         }
+        // The size of the structure in libheif is equal to or greater than
+        // the size of the structure in this crate. This is because the crate
+        // requires linking against at least the version of libheif specified
+        // by the corresponding feature (v1_19, v1_20, etc.).
+        // So we can just copy the size of this crate's struct.
+        let mut inner = unsafe { *inner_ptr };
+        // And set version that this crate knows about.
+        inner.version = lh::SECURITY_LIMITS_VERSION;
+        Self { inner }
     }
 
     pub(crate) fn as_inner(&self) -> &lh::heif_security_limits {

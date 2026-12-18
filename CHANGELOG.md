@@ -1,5 +1,17 @@
 # Change Log
 
+## [Unreleased] - ReleaseDate
+
+### Added
+
+- Added a new method `SecurityLimits::new_disabled` (`v1_20`).
+
+### Fixed
+
+- Fixed a bug that caused an incorrect `SecurityLimits` struct version
+  to be used when copying the value returned by `libheif`
+  ([#39](https://github.com/Cykooz/libheif-rs/issues/39)).
+
 ## [3.0.0] - 2026-08-18
 
 ### Added
