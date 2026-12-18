@@ -6,6 +6,10 @@
 
 - Added a new method `SecurityLimits::new_disabled` (`v1_20`).
 
+### Changed
+
+- `libheif-sys` updated to version 5.4.0+1.23.7.
+
 ### Fixed
 
 - Fixed a bug that caused an incorrect `SecurityLimits` struct version
